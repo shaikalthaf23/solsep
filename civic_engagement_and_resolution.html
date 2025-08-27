@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Civic Engagement & Resolution - Registration</title>
+  <link rel="stylesheet" href="civic_engagement_and_resolution.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">C</div>
+      <div>
+        <h1>Civic Engagement & Resolution Registration</h1>
+        <div class="lead">Please fill the registration form below. Fields marked * are required.</div>
+      </div>
+    </div>
+    <div class="content">
+      <form id="regForm" action="#" method="post" onsubmit="return handleSubmit(event)">
+        <div class="form-row">
+          
+<div class="field">
+  <label for="full_name">Full Name <span style="color:#e11d48">*</span></label>
+  <input type="text" id="full_name" name="full_name" required />
+</div>
+
+<div class="field">
+  <label for="email">Email <span style="color:#e11d48">*</span></label>
+  <input type="email" id="email" name="email" required />
+</div>
+
+<div class="field">
+  <label for="contact">Contact Number <span style="color:#e11d48">*</span></label>
+  <input type="tel" id="contact" name="contact" required />
+</div>
+
+<div class="field">
+  <label for="area">Area / City</label>
+  <input type="text" id="area" name="area"  />
+</div>
+
+<div class="field">
+  <label for="issue_type">Type of Civic Issue</label>
+  <select id="issue_type" name="issue_type" >
+    <option value="">Select</option>
+    <option value="Complaint">Complaint</option><option value="Suggestion">Suggestion</option><option value="Request for Meeting">Request for Meeting</option><option value="Other">Other</option>
+  </select>
+</div>
+
+<div class="field" style="flex:1 1 100%">
+  <label for="description">Describe the issue / details <span style="color:#e11d48">*</span></label>
+  <textarea id="description" name="description" required></textarea>
+</div>
+        </div>
+        <div class="actions">
+          <button class="btn" type="submit">Submit Application</button>
+          <button class="btn secondary" type="reset">Reset</button>
+          <div class="small">We respect your privacy. Data kept secure.</div>
+        </div>
+      </form>
+    </div>
+    <div class="footer">
+      <div>Solidarity — Civic Engagement & Resolution</div>
+      <div class="small">Powered by your running site — drop these files into the appropriate menu route</div>
+    </div>
+  </div>
+
+  <script>
+  
+    function handleSubmit(e){{
+      e.preventDefault();
+      const form = document.getElementById('regForm');
+      const data = new FormData(form);
+      let payload = {{}};
+      for (const pair of data.entries()){{
+        const k = pair[0], v = pair[1];
+        if (payload[k]){{
+          if (!Array.isArray(payload[k])) payload[k] = [payload[k]];
+          payload[k].push(v);
+        }} else payload[k] = v;
+      }}
+      alert('Form submitted — check console for payload (replace alert with API integration).');
+      console.log('Form payload for {title}:', payload);
+      return false;
+    }}
+    
+  </script>
+</body>
+</html>
